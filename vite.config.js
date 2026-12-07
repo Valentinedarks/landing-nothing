@@ -7,7 +7,13 @@ const base = process.env.GITHUB_ACTIONS ? '/landing-nothing/' : '/';
 export default defineConfig({
   base,
   plugins: [
-    vituum(),
+    vituum({
+      pages: {
+        dir: './src/pages',
+        root: './src/pages',
+        normalizeBasePath: true,
+      },
+    }),
     pug({
       root: './src',
       globals: {
