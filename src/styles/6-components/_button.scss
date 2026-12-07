@@ -1,0 +1,37 @@
+@use '../1-settings' as *;
+@use '../2-tools' as *;
+
+.c-button {
+  @include flex-center;
+
+  width: 100%;
+  height: rem(56);
+  padding-inline: rem(24);
+  font-family: $font-body;
+  font-size: rem(16);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text-inverse);
+  cursor: pointer;
+  background-color: var(--color-btn-bg);
+  border: 2px solid var(--color-btn-bg);
+  border-radius: $radius-md;
+  transition:
+    background-color $transition-base,
+    color $transition-base,
+    border-color $transition-base;
+
+  @include focus-ring(3px);
+
+  &:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-btn-bg-hover);
+    border-color: var(--color-text-primary);
+  }
+
+  &:active {
+    color: var(--color-text-inverse);
+    background-color: var(--color-btn-bg-active);
+    border-color: var(--color-btn-bg-active);
+  }
+}

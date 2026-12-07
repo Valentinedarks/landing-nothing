@@ -1,0 +1,17 @@
+@use '../1-settings' as *;
+@use '../2-tools' as *;
+
+.o-container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin-inline: auto;
+  padding-inline: $container-padding-sm;
+
+  @include mq('md') {
+    padding-inline: $container-padding-md;
+  }
+
+  @include mq('lg') {
+    padding-inline: $container-padding-lg;
+  }
+}

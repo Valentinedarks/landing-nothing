@@ -1,0 +1,89 @@
+@use '../1-settings' as *;
+@use '../2-tools' as *;
+
+.c-categories {
+  display: flex;
+  flex-direction: column;
+  gap: rem(40);
+
+  @include mq('md') {
+    gap: rem(56);
+  }
+
+  &__footer {
+    margin-top: rem(40);
+
+    @include mq('md') {
+      margin-top: rem(56);
+    }
+  }
+
+  &__cta {
+    grid-column: 1 / -1;
+
+    @include mq('lg') {
+      grid-column: 1 / span 4;
+    }
+  }
+}
+
+.c-category {
+  &__gallery {
+    row-gap: rem(16);
+    margin-bottom: rem(16);
+  }
+
+  &__photo {
+    grid-column: span 1;
+    overflow: hidden;
+    background-color: var(--color-bg-surface);
+
+    @include mq('md') {
+      grid-column: span 4;
+    }
+
+    @include mq('lg') {
+      grid-column: span 8;
+    }
+  }
+
+  &__photo--narrow {
+    @include mq('md') {
+      grid-column: span 2;
+    }
+
+    @include mq('lg') {
+      grid-column: span 4;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: rem(130);
+    object-fit: cover;
+    transition: transform 0.35s ease;
+
+    @include mq('md') {
+      height: rem(184);
+    }
+
+    @include mq('lg') {
+      height: rem(324);
+    }
+  }
+
+  &__photo:hover &__img {
+    transform: scale(1.04);
+  }
+
+  &__title {
+    font-family: $font-body;
+    font-size: rem(16);
+    font-weight: 700;
+    line-height: 1.4;
+
+    @include mq('md') {
+      font-size: rem(24);
+    }
+  }
+}

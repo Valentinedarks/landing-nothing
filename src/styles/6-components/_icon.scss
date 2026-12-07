@@ -1,0 +1,27 @@
+@use '../2-tools' as *;
+
+.c-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  fill: currentcolor;
+
+  &--logo {
+    width: 130px;
+    height: 16px;
+
+    @include mq('md') {
+      width: 190px;
+      height: 24px;
+    }
+  }
+
+  &--action {
+    width: 24px;
+    height: 24px;
+
+    @include mq('md') {
+      width: 32px;
+      height: 32px;
+    }
+  }
+}

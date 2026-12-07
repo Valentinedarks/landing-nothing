@@ -1,0 +1,36 @@
+@use '../1-settings' as *;
+@use '../2-tools' as *;
+
+.c-about {
+  &__heading {
+    grid-column: 1 / -1;
+
+    @include mq('md') {
+      grid-column: 1 / span 3;
+    }
+
+    @include mq('lg') {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: rem(24);
+    grid-column: 1 / -1;
+
+    @include mq('md') {
+      grid-column: 4 / span 3;
+    }
+
+    @include mq('lg') {
+      grid-column: 7 / span 6;
+    }
+  }
+
+  &__text {
+    font-size: rem(16);
+    line-height: 1.4;
+  }
+}

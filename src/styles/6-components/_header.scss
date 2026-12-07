@@ -1,0 +1,114 @@
+@use '../1-settings' as *;
+@use '../2-tools' as *;
+
+.c-header {
+  position: relative;
+  z-index: 10;
+  padding-block: rem(24);
+
+  @include mq('md') {
+    padding-block: rem(32);
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text-primary);
+    transition: opacity $transition-base;
+
+    @include focus-ring(4px);
+
+    &:hover {
+      opacity: 0.75;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: rem(24);
+
+    @include mq('md') {
+      gap: rem(32);
+    }
+  }
+
+  &__phone {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: rem(12);
+    color: var(--color-text-primary);
+
+    @include focus-ring(4px);
+  }
+
+  &__phone-number {
+    display: none;
+    font-family: $font-body;
+    font-size: rem(12);
+    font-weight: 700;
+    letter-spacing: rem(2);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(8px);
+    transition:
+      opacity $transition-base,
+      transform $transition-base;
+
+    @include mq('lg') {
+      display: inline-block;
+    }
+  }
+
+  &__phone:hover &__phone-number,
+  &__phone:focus-visible &__phone-number {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  &__burger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--color-text-primary);
+  }
+
+  &__burger-icon--hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity $transition-base;
+  }
+
+  &__burger-icon--default {
+    transition: opacity $transition-base;
+  }
+
+  &__burger:hover &__burger-icon--default {
+    opacity: 0;
+  }
+
+  &__burger:hover &__burger-icon--hover {
+    opacity: 1;
+  }
+}
+
+.c-menu-toggle:focus-visible + .c-hero .c-header__burger {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 4px;
+}
+
+.c-menu-toggle:checked ~ .c-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}

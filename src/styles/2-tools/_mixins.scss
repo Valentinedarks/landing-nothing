@@ -1,0 +1,31 @@
+@use 'sass:map';
+@use '../1-settings' as *;
+
+@mixin mq($bp) {
+  $value: map.get($breakpoints, $bp);
+
+  @if $value {
+    @media (min-width: $value) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint `#{$bp}` in $breakpoints.";
+  }
+}
+
+@mixin focus-ring($offset: 3px) {
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: $offset;
+  }
+}
+
+@mixin flex-center($gap: 0) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}

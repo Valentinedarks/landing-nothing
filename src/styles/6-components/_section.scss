@@ -1,0 +1,42 @@
+@use '../1-settings' as *;
+@use '../2-tools' as *;
+
+.c-section {
+  padding-top: rem(64);
+
+  @include mq('md') {
+    padding-top: rem(120);
+  }
+
+  &--contacts {
+    padding-bottom: rem(64);
+
+    @include mq('md') {
+      padding-bottom: rem(120);
+    }
+  }
+
+  &__title {
+    margin-bottom: rem(48);
+    font-size: rem(32);
+    line-height: 1;
+    letter-spacing: 0;
+
+    @include mq('md') {
+      margin-bottom: rem(56);
+      font-size: rem(40);
+    }
+
+    @include mq('lg') {
+      font-size: rem(48);
+    }
+  }
+
+  &__title--flush {
+    margin-bottom: rem(24);
+
+    @include mq('md') {
+      margin-bottom: 0;
+    }
+  }
+}

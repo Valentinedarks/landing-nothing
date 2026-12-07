@@ -1,0 +1,58 @@
+@use '../1-settings' as *;
+@use '../2-tools' as *;
+
+.c-form {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+
+  &__field {
+    display: block;
+  }
+
+  &__control {
+    display: block;
+    width: 100%;
+    padding: rem(14) rem(16);
+    font-family: $font-body;
+    font-size: rem(14);
+    line-height: 1.4;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-surface);
+    border: 1px solid transparent;
+    border-radius: $radius-md;
+    transition:
+      border-color $transition-base,
+      background-color $transition-base;
+
+    &::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    &:hover {
+      border-color: var(--color-border-hover);
+    }
+
+    &:focus-visible {
+      border-color: var(--color-border-focus);
+      outline: none;
+    }
+
+    &:not(:placeholder-shown) {
+      color: var(--color-text-primary);
+    }
+
+    &:user-invalid {
+      border-color: var(--color-border-error);
+    }
+  }
+
+  &__control--textarea {
+    min-height: rem(148);
+    resize: vertical;
+  }
+
+  &__submit {
+    margin-top: rem(16);
+  }
+}

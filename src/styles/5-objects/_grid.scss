@@ -1,0 +1,28 @@
+@use '../1-settings' as *;
+@use '../2-tools' as *;
+
+.o-grid {
+  display: grid;
+  grid-template-columns: repeat($grid-columns-sm, minmax(0, 1fr));
+  column-gap: $grid-gutter-sm;
+
+  @include mq('md') {
+    grid-template-columns: repeat($grid-columns-md, minmax(0, 1fr));
+    column-gap: $grid-gutter-md;
+  }
+
+  @include mq('lg') {
+    grid-template-columns: repeat($grid-columns-lg, minmax(0, 1fr));
+    column-gap: $grid-gutter-lg;
+  }
+
+  &--debug {
+    background-image: repeating-linear-gradient(
+      to right,
+      rgb(255 0 0 / 8%) 0,
+      rgb(255 0 0 / 8%) calc((100% - #{$grid-gutter-sm}) / 2),
+      transparent calc((100% - #{$grid-gutter-sm}) / 2),
+      transparent calc((100% + #{$grid-gutter-sm}) / 2)
+    );
+  }
+}
