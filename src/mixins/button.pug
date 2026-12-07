@@ -1,0 +1,7 @@
+mixin btn(href, type)
+  if href
+    a.c-button(href=href)&attributes(attributes)
+      block
+  else
+    button.c-button(type=type || 'button')&attributes(attributes)
+      block

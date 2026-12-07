@@ -1,0 +1,27 @@
+section#categories.c-section(aria-labelledby='categories-title')
+  .o-container
+    h2#categories-title.c-section__title
+      | Browse Nothing
+      br
+      | products by category
+
+    .c-categories
+      each category in productCategories
+        article.c-category
+          .o-grid.c-category__gallery
+            each photo in category.photos
+              .c-category__photo(class={ 'c-category__photo--narrow': photo.narrow })
+                +picture({
+                  name: photo.image,
+                  alt: photo.alt,
+                  widths: photo.widths,
+                  sizes: photo.sizes,
+                  width: photo.width,
+                  height: photo.height,
+                  imgClass: 'c-category__img',
+                })
+          h3.c-category__title= category.title
+
+    .o-grid.c-categories__footer
+      .c-categories__cta
+        +btn('#contact-us')(aria-label='View all Nothing products') View all

@@ -1,0 +1,15 @@
+mixin product-card(product)
+  article.c-product-card&attributes(attributes)
+    .c-product-card__media
+      +picture({
+        name: product.image,
+        alt: product.alt,
+        widths: product.widths,
+        sizes: product.sizes,
+        width: product.width,
+        height: product.height,
+        imgClass: 'c-product-card__img',
+      })
+    h3.c-product-card__title= product.title
+    p.c-product-card__description= product.description
+    p.c-product-card__price= product.price

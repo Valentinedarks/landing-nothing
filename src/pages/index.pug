@@ -1,0 +1,15 @@
+extends ../layouts/main.pug
+
+block append meta
+  meta(property='og:title', content='Nothing — Bring joy back to the everyday')
+  meta(property='og:type', content='website')
+
+block content
+  include ../components/header-hero.pug
+  include ../components/menu.pug
+  main
+    include ../components/recommended.pug
+    include ../components/categories.pug
+    include ../components/banner.pug
+    include ../components/about.pug
+    include ../components/contacts.pug

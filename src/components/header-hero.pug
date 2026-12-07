@@ -1,0 +1,49 @@
+//- Zero-JS off-canvas menu toggle checkbox
+input#menu-toggle.c-menu-toggle.u-visually-hidden(
+  type='checkbox',
+  aria-label='Toggle navigation menu'
+)
+
+section.c-hero(aria-label='Hero')
+  .c-hero__media
+    +picture({
+      name: 'hero-desktop',
+      mobileName: 'hero-mobile',
+      mobileMedia: '(max-width: 1259px)',
+      alt: 'Woman holding Nothing Phone (1) with glowing Glyph Interface',
+      widths: [1260, 2520],
+      mobileWidths: [480, 960],
+      sizes: '100vw',
+      width: 2520,
+      height: 1440,
+      imgClass: 'c-hero__img',
+      eager: true,
+    })
+
+  header.c-header
+    .o-container.c-header__bar
+      a.c-header__logo(href='#', aria-label='Nothing home')
+        +icon('logo-nothing')
+
+      .c-header__actions
+        a.c-header__phone(
+          href=brandContacts.phoneHref,
+          aria-label=`Call Nothing support at ${brandContacts.phoneDisplay}`
+        )
+          span.c-header__phone-number= brandContacts.phoneDisplay
+          +icon('phone')
+
+        label.c-header__burger(
+          for='menu-toggle',
+          role='button',
+          tabindex='0',
+          aria-label='Open menu'
+        )
+          +icon('burger', 'c-header__burger-icon c-header__burger-icon--default')
+          +icon('burger-hover', 'c-header__burger-icon c-header__burger-icon--hover')
+
+  .o-container.c-hero__content
+    h1.c-hero__title
+      | Bring joy back to
+      br
+      | the everyday

@@ -1,0 +1,9 @@
+section#about-us.c-section(aria-labelledby='about-title')
+  .o-container
+    .o-grid.c-about
+      .c-about__heading
+        h2#about-title.c-section__title.c-section__title--flush About us
+
+      .c-about__content
+        each paragraph in aboutParagraphs
+          p.c-about__text= paragraph

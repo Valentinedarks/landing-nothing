@@ -1,0 +1,18 @@
+aside.c-menu(aria-label='Main navigation')
+  .o-container.c-menu__top
+    a.c-menu__logo(href='#', aria-label='Nothing home')
+      +icon('logo-nothing')
+
+    label.c-menu__close(for='menu-toggle', role='button', tabindex='0', aria-label='Close menu')
+      +icon('close')
+
+  .o-container.c-menu__body
+    nav(aria-label='Primary')
+      ul.c-menu__list
+        each item in navItems
+          li.c-menu__item
+            a.c-menu__link(href=item.href)= item.label
+
+    .c-menu__contacts
+      a.c-menu__phone(href=brandContacts.phoneHref)= brandContacts.phoneDisplay
+      a.c-menu__cta(href=brandContacts.phoneHref) Call to order

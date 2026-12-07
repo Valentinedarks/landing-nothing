@@ -1,0 +1,11 @@
+mixin icon(name, modClass)
+  - let iconClass = 'c-icon';
+  case name
+    when 'logo-nothing'
+      - iconClass += ' c-icon--logo';
+    default
+      - iconClass += ' c-icon--action';
+  if modClass
+    - iconClass += ` ${modClass}`;
+  svg(class=iconClass, aria-hidden='true', focusable='false')&attributes(attributes)
+    use(href=`#icon-${name}`)

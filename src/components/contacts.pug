@@ -1,0 +1,59 @@
+section#contact-us.c-section.c-section--contacts(aria-labelledby='contacts-title')
+  .o-container
+    h2#contacts-title.c-section__title Contact us
+
+    .o-grid.c-contacts
+      .c-contacts__form-wrap
+        form.c-form(action='#contact-us', method='get')
+          label.c-form__field
+            span.u-visually-hidden Name
+            input.c-form__control(
+              type='text',
+              name='name',
+              placeholder='Name',
+              autocomplete='name',
+              required
+            )
+
+          label.c-form__field
+            span.u-visually-hidden Email
+            input.c-form__control(
+              type='email',
+              name='email',
+              placeholder='Email',
+              autocomplete='email',
+              required
+            )
+
+          label.c-form__field
+            span.u-visually-hidden Message
+            textarea.c-form__control.c-form__control--textarea(
+              name='message',
+              placeholder='Message',
+              rows='5',
+              required
+            )
+
+          +btn(null, 'submit').c-form__submit Send
+
+      address.c-contacts__info
+        .c-contacts__group
+          span.c-contacts__label Phone
+          a.c-contacts__value(href=brandContacts.phoneHref)= brandContacts.phoneDisplay
+
+        .c-contacts__group
+          span.c-contacts__label Email
+          a.c-contacts__value(href=brandContacts.emailHref)= brandContacts.email
+
+        .c-contacts__group
+          span.c-contacts__label Address
+          a.c-contacts__value(
+            href=brandContacts.mapHref,
+            target='_blank',
+            rel='noopener noreferrer'
+          )
+            | #{ brandContacts.addressLines[0] }
+            br
+            | #{ brandContacts.addressLines[1] }
+            br
+            | #{ brandContacts.addressLines[2] }

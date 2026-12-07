@@ -1,0 +1,7 @@
+section#recommended.c-section(aria-labelledby='recommended-title')
+  .o-container
+    h2#recommended-title.c-section__title Recommended
+
+    .o-grid.c-recommended
+      each product in recommendedProducts
+        +product-card(product).c-recommended__item
